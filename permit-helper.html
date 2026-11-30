@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f3a2e">
+<title>EasyStumps Tree Permit Helper — for Kyle</title>
+<style>
+
+:root{
+  --forest:#1f3a2e;--brand:#2f4f40;--leaf:#5fae3e;--leaf-dk:#3f8a27;
+  --cream:#f3eddf;--sand:#e4d9bf;--bark:#5a4632;--ink:#15130f;--mute:#6b6458;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;font-size:16px}
+body{min-height:100vh;padding-bottom:28px}
+a{color:var(--forest);font-weight:800}
+header{background:var(--forest);color:#fff;padding:18px 20px 20px}
+header .brand{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf)}
+header h1{font-size:22px;line-height:1.25;font-weight:800;margin:4px 0 8px}
+header .sum{font-size:13px;color:#d7dccf;max-width:36em}
+.tip{background:var(--leaf);color:#102016;font-weight:700;font-size:14px;padding:10px 20px}
+.wrap{padding:18px 16px 0;max-width:720px;margin:0 auto}
+.permit{background:var(--sand);border-radius:18px;padding:20px 16px 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf-dk);display:block;margin-bottom:6px}
+.permit h2{font-size:22px;color:var(--forest);margin-bottom:6px}
+.permit .lead{color:var(--bark);font-size:14.5px;margin-bottom:12px}
+label.pick{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);margin-bottom:6px}
+select{width:100%;font:inherit;font-weight:700;font-size:17px;padding:13px 14px;border-radius:10px;border:1.5px solid #cbbd99;background:#fff;color:var(--forest);margin-bottom:14px;appearance:auto;-webkit-appearance:menulist}
+.towns{display:flex;flex-direction:column;gap:10px}
+details.town{background:#fff;border-radius:14px;overflow:hidden}
+details.town summary{list-style:none;cursor:pointer;font-weight:800;font-size:16px;color:var(--forest);padding:14px 16px;position:relative}
+details.town summary::-webkit-details-marker{display:none}
+details.town summary::after{content:"▸";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--leaf-dk);font-size:16px}
+details.town[open] summary::after{content:"▾"}
+details.town[open] summary{border-bottom:1px solid #eee7d8}
+.rule{padding:4px 16px 14px}
+.rule .j{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf-dk)}
+.rule h4{font-size:18px;color:var(--forest);margin:4px 0 8px;line-height:1.3}
+.rule .also{font-size:13px;color:var(--mute);margin-bottom:10px}
+.row{margin:0 0 10px;padding-top:8px;border-top:1px solid #eee7d8}
+.row:first-of-type{border-top:0;padding-top:0}
+.lab{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf-dk);margin-bottom:2px}
+.row p{font-size:14.5px;color:var(--ink)}
+.links{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.links a{font-size:14px;text-decoration:none;display:inline-block;line-height:1.35}
+.phone{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.phone a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:12px 10px;font-weight:800;font-size:15px;white-space:nowrap}
+.phone a.call{background:var(--leaf);color:#fff}
+.phone a.text{background:var(--forest);color:#fff}
+.help{display:block;margin-top:12px;font-size:12.5px;color:var(--mute)}
+footer{max-width:720px;margin:18px auto 0;padding:0 16px;font-size:12.5px;color:var(--mute);text-align:center;line-height:1.45}
+footer a{color:var(--forest);text-decoration:none}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">EasyStumps · for estimates</div>
+  <h1>Tree Permit Helper</h1>
+  <p class="sum">Summary only; the official page has the final word. Last checked Nov 2026.</p>
+</header>
+<div class="tip">Tell customers: We can help you with your city’s tree permit.</div>
+<div class="wrap">
+  <div class="permit">
+    <span class="eyebrow">Permit helper</span>
+    <h2>What’s the tree rule in my city?</h2>
+    <p class="lead">Pick the town for a plain-English summary and the official link. If the menu doesn’t jump, tap the town name below.</p>
+    <label class="pick" for="town">Pick your town</label>
+    <select id="town" name="town" aria-label="Pick your town">
+        <option value="Orangevale" selected>Orangevale</option>
+        <option value="Fair Oaks">Fair Oaks</option>
+        <option value="Citrus Heights">Citrus Heights</option>
+        <option value="Carmichael">Carmichael</option>
+        <option value="North Highlands">North Highlands</option>
+        <option value="Antelope">Antelope</option>
+        <option value="Roseville">Roseville</option>
+        <option value="Rocklin">Rocklin</option>
+        <option value="Penryn">Penryn</option>
+        <option value="Loomis">Loomis</option>
+        <option value="Granite Bay">Granite Bay</option>
+        <option value="Folsom">Folsom</option>
+        <option value="El Dorado Hills">El Dorado Hills</option>
+        <option value="Gold River">Gold River</option>
+    </select>
+    <div class="towns" id="towns">
+    <details class="town" id="town-orangevale" open>
+      <summary>Orangevale</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Sacramento County (Ch. 19.12)</span>
+      <h4>Native oaks 6"+ need a County permit</h4>
+      <p class="also">Same rules as Fair Oaks, Carmichael, North Highlands, Antelope, Gold River.</p>
+      <div class="row"><span class="lab">Which trees</span><p>Native oak (valley, interior live, blue, or oracle) with a trunk 6" or more across, or 10"+ combined on a multi-trunk oak, measured 4.5 ft above the ground, in the County&#x27;s designated urban area.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Trenching, grading, or filling within the dripline (under the canopy) of a protected oak also needs a permit.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Some lots in 5+ lot subdivisions of 10,000 sq ft or less with a single-family home or duplex are exempt (not if the lot is in the 100-year floodplain).</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>Apply at least 10 days ahead. County lists the permit fee as $31.95 (from July 1, 2025). Review is typically under 10 working days.</p></div>
+      <div class="links"><a href="https://planning.saccounty.net/Programs/Pages/Tree-Permit--Getting-Started.aspx" target="_blank" rel="noopener">Official page: Sacramento County tree permits</a><a href="https://planningdocuments.saccounty.net/DocOpen.aspx?PDCID=23739" target="_blank" rel="noopener">Official page: Sacramento County Code Ch. 19.12</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-fair-oaks">
+      <summary>Fair Oaks</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Sacramento County (Ch. 19.12)</span>
+      <h4>Native oaks 6"+ need a County permit</h4>
+      <p class="also">Same rules as Orangevale, Carmichael, North Highlands, Antelope, Gold River.</p>
+      <div class="row"><span class="lab">Which trees</span><p>Native oak (valley, interior live, blue, or oracle) with a trunk 6" or more across, or 10"+ combined on a multi-trunk oak, measured 4.5 ft above the ground, in the County&#x27;s designated urban area.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Trenching, grading, or filling within the dripline (under the canopy) of a protected oak also needs a permit.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Some lots in 5+ lot subdivisions of 10,000 sq ft or less with a single-family home or duplex are exempt (not if the lot is in the 100-year floodplain).</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>Apply at least 10 days ahead. County lists the permit fee as $31.95 (from July 1, 2025). Review is typically under 10 working days.</p></div>
+      <div class="links"><a href="https://planning.saccounty.net/Programs/Pages/Tree-Permit--Getting-Started.aspx" target="_blank" rel="noopener">Official page: Sacramento County tree permits</a><a href="https://planningdocuments.saccounty.net/DocOpen.aspx?PDCID=23739" target="_blank" rel="noopener">Official page: Sacramento County Code Ch. 19.12</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-citrus-heights">
+      <summary>Citrus Heights</summary>
+      <div class="rule">
+      <span class="j">City of Citrus Heights (Ch. 106.39)</span>
+      <h4>Oaks 6"+ and big trees 19"+</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>Protected: native oaks 6"+ and certain other mature trees 19"+. Exempt species include pine, palm, fruit, eucalyptus, and others. Source does not say how trunks are measured, or list every 19"+ species.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Trimming branches over 2" on a protected tree needs a permit.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Residential parcels with a single dwelling that are 10,000 sq ft or less (or that can&#x27;t be subdivided) are generally exempt for removal.</p></div>
+      
+      <div class="links"><a href="https://www.citrusheights.net/223/Tree-Permits" target="_blank" rel="noopener">Official page: Citrus Heights tree permits</a><a href="https://www.citrusheights.net/224/Tree-Protection-Regulations" target="_blank" rel="noopener">Official page: Citrus Heights tree protection regulations</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-carmichael">
+      <summary>Carmichael</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Sacramento County (Ch. 19.12)</span>
+      <h4>Native oaks 6"+ need a County permit</h4>
+      <p class="also">Same rules as Orangevale, Fair Oaks, North Highlands, Antelope, Gold River.</p>
+      <div class="row"><span class="lab">Which trees</span><p>Native oak (valley, interior live, blue, or oracle) with a trunk 6" or more across, or 10"+ combined on a multi-trunk oak, measured 4.5 ft above the ground, in the County&#x27;s designated urban area.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Trenching, grading, or filling within the dripline (under the canopy) of a protected oak also needs a permit.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Some lots in 5+ lot subdivisions of 10,000 sq ft or less with a single-family home or duplex are exempt (not if the lot is in the 100-year floodplain).</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>Apply at least 10 days ahead. County lists the permit fee as $31.95 (from July 1, 2025). Review is typically under 10 working days.</p></div>
+      <div class="links"><a href="https://planning.saccounty.net/Programs/Pages/Tree-Permit--Getting-Started.aspx" target="_blank" rel="noopener">Official page: Sacramento County tree permits</a><a href="https://planningdocuments.saccounty.net/DocOpen.aspx?PDCID=23739" target="_blank" rel="noopener">Official page: Sacramento County Code Ch. 19.12</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-north-highlands">
+      <summary>North Highlands</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Sacramento County (Ch. 19.12)</span>
+      <h4>Native oaks 6"+ need a County permit</h4>
+      <p class="also">Same rules as Orangevale, Fair Oaks, Carmichael, Antelope, Gold River.</p>
+      <div class="row"><span class="lab">Which trees</span><p>Native oak (valley, interior live, blue, or oracle) with a trunk 6" or more across, or 10"+ combined on a multi-trunk oak, measured 4.5 ft above the ground, in the County&#x27;s designated urban area.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Trenching, grading, or filling within the dripline (under the canopy) of a protected oak also needs a permit.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Some lots in 5+ lot subdivisions of 10,000 sq ft or less with a single-family home or duplex are exempt (not if the lot is in the 100-year floodplain).</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>Apply at least 10 days ahead. County lists the permit fee as $31.95 (from July 1, 2025). Review is typically under 10 working days.</p></div>
+      <div class="links"><a href="https://planning.saccounty.net/Programs/Pages/Tree-Permit--Getting-Started.aspx" target="_blank" rel="noopener">Official page: Sacramento County tree permits</a><a href="https://planningdocuments.saccounty.net/DocOpen.aspx?PDCID=23739" target="_blank" rel="noopener">Official page: Sacramento County Code Ch. 19.12</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-antelope">
+      <summary>Antelope</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Sacramento County (Ch. 19.12)</span>
+      <h4>Native oaks 6"+ need a County permit</h4>
+      <p class="also">Same rules as Orangevale, Fair Oaks, Carmichael, North Highlands, Gold River.</p>
+      <div class="row"><span class="lab">Which trees</span><p>Native oak (valley, interior live, blue, or oracle) with a trunk 6" or more across, or 10"+ combined on a multi-trunk oak, measured 4.5 ft above the ground, in the County&#x27;s designated urban area.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Trenching, grading, or filling within the dripline (under the canopy) of a protected oak also needs a permit.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Some lots in 5+ lot subdivisions of 10,000 sq ft or less with a single-family home or duplex are exempt (not if the lot is in the 100-year floodplain).</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>Apply at least 10 days ahead. County lists the permit fee as $31.95 (from July 1, 2025). Review is typically under 10 working days.</p></div>
+      <div class="links"><a href="https://planning.saccounty.net/Programs/Pages/Tree-Permit--Getting-Started.aspx" target="_blank" rel="noopener">Official page: Sacramento County tree permits</a><a href="https://planningdocuments.saccounty.net/DocOpen.aspx?PDCID=23739" target="_blank" rel="noopener">Official page: Sacramento County Code Ch. 19.12</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-roseville">
+      <summary>Roseville</summary>
+      <div class="rule">
+      <span class="j">City of Roseville (Ch. 19.66)</span>
+      <h4>Oaks 6"+ protected — most homes exempt</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>Protected: native oaks (valley, blue, interior live) 6"+ DBH. A Tree Permit is needed to remove one, or for larger encroachments.</p></div>
+      
+      <div class="row"><span class="lab">Exemptions</span><p>A protected tree on property developed with an occupied single-family or two-family home is exempt.</p></div>
+      
+      <div class="links"><a href="https://www.roseville.ca.gov/Documents/Development%20Services/Planning/Citywide%20Planning%20Documents/Open%20Space%20Preserve%20Overarching%20Management%20Plan/Appendix%2040%20-%20Oak%20Tree%20Ordinance.pdf" target="_blank" rel="noopener">Official page: Roseville tree ordinance (PDF)</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-rocklin">
+      <summary>Rocklin</summary>
+      <div class="rule">
+      <span class="j">City of Rocklin (Ch. 17.77)</span>
+      <h4>Oaks 6"+ need a removal permit</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>Native oak 6" or more across (TDBH, measured 4.5 ft up). A City oak tree removal permit is required, including on developed single-family lots.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>The City meets with you first (mandatory meeting with staff within 10 days); the permit is then issued for single-family, duplex, or triplex lots. No permit is needed for pruning, non-oak trees, or oaks under 6".</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Dead, diseased, or hazardous oaks need no mitigation.</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>No permit fee. Healthy oaks are usually mitigated by planting 2 five-gallon native oaks (5 for heritage oaks 24"+) or an in-lieu fee. The in-lieu amount is not in the source data.</p></div>
+      <div class="links"><a href="https://www.rocklin.ca.us/oak-tree-removal-permit" target="_blank" rel="noopener">Official page: Rocklin oak tree removal permit</a><a href="https://library.municode.com/ca/rocklin/codes/code_of_ordinances?nodeId=TIT17ZO_CH17.77OATRPR" target="_blank" rel="noopener">Official page: Rocklin Municipal Code Ch. 17.77</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-penryn">
+      <summary>Penryn</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Placer County (Art. 19.50)</span>
+      <h4>Depends on where you are in Penryn</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>The County&#x27;s tree rules apply to discretionary projects and to listed woodland conservation areas, including a portion of the Horseshoe Bar/Penryn community plan (see the County&#x27;s tree preservation area map). Where the zone applies: native trees 6"+ DBH (oaks 5"+; multi-trunk 10"+ aggregate) are protected.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Countywide riparian (creekside) rules also apply.</p></div>
+      
+      <div class="row"><span class="lab">Lead time & fees</span><p>Single-family lots in the zone use a Minor Tree Permit, applied for at least 30 days ahead. Check the County&#x27;s tree preservation map before you quote.</p></div>
+      <div class="links"><a href="https://www.placer.ca.gov/DocumentCenter/View/40240/Tree-Permit" target="_blank" rel="noopener">Official page: Placer County tree permit</a><a href="https://ecode360.com/43609233" target="_blank" rel="noopener">Official page: Placer County Code Art. 19.50</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-loomis">
+      <summary>Loomis</summary>
+      <div class="rule">
+      <span class="j">Town of Loomis (Ch. 13.54)</span>
+      <h4>Native oaks 6"+ (blue oaks 4"+) need a permit</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>Protected tree = native oak 6"+ DBH (interior live, valley, oracle), blue oak 4"+, multi-trunk oak 10"+ aggregate, or a heritage tree. Source does not define heritage tree or state a measurement height beyond DBH.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>A Town tree permit (from the Town Manager) is required to remove, damage, or work in the critical root zone of a protected tree. The application includes a certified arborist&#x27;s written evaluation.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Residential parcels zoned 4.6 acres or less that can&#x27;t be subdivided further still need the permit but skip replacement mitigation. Dead, dying, or hazardous trees need no mitigation.</p></div>
+      
+      <div class="links"><a href="https://ecode360.com/44182927" target="_blank" rel="noopener">Official page: Loomis Municipal Code Ch. 13.54</a><a href="https://loomis.ca.gov/tree-preservation/" target="_blank" rel="noopener">Official page: Town of Loomis tree preservation</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-granite-bay">
+      <summary>Granite Bay</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Placer County (Art. 19.50)</span>
+      <h4>Oaks 5"+ protected in Granite Bay</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>The Granite Bay community plan area is a County woodland conservation zone. Native trees 6"+ DBH (oaks 5"+) are protected.</p></div>
+      
+      <div class="row"><span class="lab">Exemptions</span><p>Dead, dying, or hazardous trees, and CAL FIRE fire-safety removals, are exempt.</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>Single-family lots use a Minor Tree Permit, applied for at least 30 days ahead.</p></div>
+      <div class="links"><a href="https://www.placer.ca.gov/DocumentCenter/View/40240/Tree-Permit" target="_blank" rel="noopener">Official page: Placer County tree permit</a><a href="https://ecode360.com/43609233" target="_blank" rel="noopener">Official page: Placer County Code Art. 19.50</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-folsom">
+      <summary>Folsom</summary>
+      <div class="rule">
+      <span class="j">City of Folsom (Ch. 12.16)</span>
+      <h4>Oaks and street trees are protected</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>Protected trees: native oaks (coast live, blue, valley, interior live), street trees, parking-lot shade trees, regulated/mitigation trees, and landmark trees. A removal permit is required. Source does not list a trunk-size cutoff or how trunks are measured.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Pruning that removes more than 10% of the canopy, or that cuts limbs 2"+, on a protected tree needs a tree work permit.</p></div>
+      
+      <div class="row"><span class="lab">Lead time & fees</span><p>Apply via eTRAKiT. Replacement planting or in-lieu fees are likely. No fee amount or lead time in the source data.</p></div>
+      <div class="links"><a href="https://www.folsom.ca.us/government/community-development/arborist-services/faq-s" target="_blank" rel="noopener">Official page: Folsom arborist FAQ</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-el-dorado-hills">
+      <summary>El Dorado Hills</summary>
+      <div class="rule">
+      <span class="j">Unincorporated El Dorado County (Ch. 130.39)</span>
+      <h4>Oaks under 6" are exempt</h4>
+      
+      <div class="row"><span class="lab">Which trees</span><p>Applies to private land below 4,000 ft. Oaks under 6" single trunk are exempt. Removing a healthy oak for development usually needs a permit and mitigation. Source does not state a measurement height.</p></div>
+      
+      <div class="row"><span class="lab">Exemptions</span><p>Minor trimming is exempt. Dead, dying, or diseased oaks need an Administrative Permit with written certification from a qualified professional, and are exempt from mitigation.</p></div>
+      
+      <div class="links"><a href="https://www.eldoradocounty.ca.gov/Land-Use/Planning-and-Building/Planning-Division/Zoning/Oak-Resources-Conservation-Ordinance" target="_blank" rel="noopener">Official page: El Dorado County oak ordinance</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    <details class="town" id="town-gold-river">
+      <summary>Gold River</summary>
+      <div class="rule">
+      <span class="j">Unincorporated Sacramento County (Ch. 19.12)</span>
+      <h4>Native oaks 6"+ need a County permit</h4>
+      <p class="also">Same rules as Orangevale, Fair Oaks, Carmichael, North Highlands, Antelope.</p>
+      <div class="row"><span class="lab">Which trees</span><p>Native oak (valley, interior live, blue, or oracle) with a trunk 6" or more across, or 10"+ combined on a multi-trunk oak, measured 4.5 ft above the ground, in the County&#x27;s designated urban area.</p></div>
+      <div class="row"><span class="lab">Other triggers</span><p>Trenching, grading, or filling within the dripline (under the canopy) of a protected oak also needs a permit.</p></div>
+      <div class="row"><span class="lab">Exemptions</span><p>Some lots in 5+ lot subdivisions of 10,000 sq ft or less with a single-family home or duplex are exempt (not if the lot is in the 100-year floodplain).</p></div>
+      <div class="row"><span class="lab">Lead time & fees</span><p>Apply at least 10 days ahead. County lists the permit fee as $31.95 (from July 1, 2025). Review is typically under 10 working days.</p></div>
+      <div class="links"><a href="https://planning.saccounty.net/Programs/Pages/Tree-Permit--Getting-Started.aspx" target="_blank" rel="noopener">Official page: Sacramento County tree permits</a><a href="https://planningdocuments.saccounty.net/DocOpen.aspx?PDCID=23739" target="_blank" rel="noopener">Official page: Sacramento County Code Ch. 19.12</a></div>
+      <div class="phone"><a class="call" href="tel:+19167573429">Call (916) 757-3429</a>
+      <a class="text" href="sms:+19167573429">Text (916) 757-3429</a></div>
+      <span class="help">Summary only; the official page has the final word. Last checked Nov 2026. Official city or county phone numbers were not in the source notes.</span>
+      </div>
+    </details>
+    </div>
+  </div>
+</div>
+<footer>
+  EasyStumps Tree Services Corp<br>CA Lic #1053466 · <a href="tel:+19167573429">(916) 757-3429</a>
+</footer>
+<script>
+
+(function(){
+  function slug(name){
+    return "town-" + String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+  function show(town){
+    if(!town) return;
+    var id = slug(town);
+    var cards = document.querySelectorAll("details.town");
+    for(var i=0;i<cards.length;i++){
+      cards[i].open = (cards[i].id === id);
+    }
+    var el = document.getElementById(id);
+    if(el){
+      try{ el.scrollIntoView({behavior:"smooth", block:"start"}); }
+      catch(e){ el.scrollIntoView(true); }
+    }
+  }
+  function bind(){
+    var sel = document.getElementById("town");
+    if(!sel) return;
+    function onPick(){ show(sel.value); }
+    sel.addEventListener("change", onPick);
+    sel.addEventListener("input", onPick);
+    show(sel.value || "Orangevale");
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", bind);
+  } else {
+    bind();
+  }
+})();
+
+</script>
+</body>
+</html>
